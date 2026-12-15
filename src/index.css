@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  /* Warm Sunlit Tuscan Travertine & Venetian Plaster Palette (Vecchio Mori + limoncellomori.cl) */
+  --bg-travertine: #F6F0E4;
+  --bg-linen: #EFE7D8;
+  --bg-parchment: #E7DCC8;
+  --surface-alabaster: #FBF8F2;
+  --surface-white: #FFFFFF;
+
+  --ink-espresso: #231E18;
+  --ink-stone: #6C6255;
+  --ink-muted: #8C8071;
+
+  --brand-olive: #183526;
+  --brand-olive-soft: #234935;
+  --brand-gold: #B89038;
+  --brand-gold-bright: #C9A84C;
+  --brand-gold-soft: #E5CE8E;
+  --brand-terracotta: #B45638;
+
+  /* Subtle Italian Tricolor tokens matching the official crest stripe */
+  --tricolor-green: #186B3E;
+  --tricolor-white: #FAF7F1;
+  --tricolor-red: #B82927;
+
+  /* Semantic tokens for shadcn / DishOrbitCarousel */
+  --color-background: #F6F0E4;
+  --color-foreground: #231E18;
+  --color-muted-foreground: #6C6255;
+  --color-primary: #183526;
+}
+
+@theme {
+  --color-bg-travertine: #F6F0E4;
+  --color-bg-linen: #EFE7D8;
+  --color-surface-alabaster: #FBF8F2;
+  --color-brand-olive: #183526;
+  --color-brand-gold: #B89038;
+  --color-brand-terracotta: #B45638;
+  --color-ink-espresso: #231E18;
+  --color-ink-stone: #6C6255;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif-caps: "Cinzel", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-travertine);
+    color: var(--ink-espresso);
+    scroll-padding-top: 5.25rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-travertine);
+    color: var(--ink-espresso);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  button, a, input, select, textarea {
+    outline: none;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.font-heritage {
+  font-family: var(--font-serif-caps);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.italian-hairline {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+@keyframes gallery-text-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-text-enter {
+  animation: gallery-text-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes featured-review-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.featured-review-enter {
+  animation: featured-review-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-text-enter,
+  .featured-review-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Minimalist warm travertine & olive-stone editorial cartography (warms subtly on hover) */
+.italian-map-frame {
+  filter: grayscale(0.78) sepia(0.24) saturate(0.75) contrast(0.95) brightness(1.02);
+  transition: filter 500ms ease;
+}
+
+.group\/map:hover .italian-map-frame {
+  filter: grayscale(0.32) sepia(0.16) saturate(0.92) contrast(0.98) brightness(1.01);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #231E18 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
