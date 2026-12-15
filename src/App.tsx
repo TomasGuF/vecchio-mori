@@ -1,6 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CartaPage } from './components/CartaPage';
-import { CartDrawer, type ReservationPrefill } from './components/CartDrawer';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type { ReservationPrefill } from './components/CartDrawer';
 import { EssenceSection } from './components/EssenceSection';
 import { EventsSection } from './components/EventsSection';
 import { FeaturedSection } from './components/FeaturedSection';
@@ -10,9 +17,24 @@ import { GallerySection } from './components/GallerySection';
 import { Hero } from './components/Hero';
 import { HoursLocationSection } from './components/HoursLocationSection';
 import { Navbar } from './components/Navbar';
-import { PrintableMenu } from './components/PrintableMenu';
-import { RecommenderModal } from './components/RecommenderModal';
 import { getStoreStatus } from './data/config';
+
+const CartaPage = lazy(() =>
+  import('./components/CartaPage').then((m) => ({ default: m.CartaPage }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const RecommenderModal = lazy(() =>
+  import('./components/RecommenderModal').then((m) => ({
+    default: m.RecommenderModal,
+  }))
+);
+const PrintableMenu = lazy(() =>
+  import('./components/PrintableMenu').then((m) => ({
+    default: m.PrintableMenu,
+  }))
+);
 import type { RestaurantExperience } from './data/events';
 import {
   getPillarForCategory,
@@ -242,17 +264,23 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F6F0E4] text-[#231E18]">
       {route === 'carta' ? (
-        <CartaPage
-          storeStatus={storeStatus}
-          activePillar={activePillar}
-          activeCategory={activeCategory}
-          highlightedItemId={highlightedItemId}
-          onPillarChange={handlePillarChange}
-          onCategoryChange={handleCategoryChange}
-          onOpenReservation={() => openReservationDrawer()}
-          onOpenRecommender={() => setRecommenderOpen(true)}
-          onNavigateHome={navigateToHome}
-        />
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#23150F]" aria-busy="true" />
+          }
+        >
+          <CartaPage
+            storeStatus={storeStatus}
+            activePillar={activePillar}
+            activeCategory={activeCategory}
+            highlightedItemId={highlightedItemId}
+            onPillarChange={handlePillarChange}
+            onCategoryChange={handleCategoryChange}
+            onOpenReservation={() => openReservationDrawer()}
+            onOpenRecommender={() => setRecommenderOpen(true)}
+            onNavigateHome={navigateToHome}
+          />
+        </Suspense>
       ) : (
         <>
           <Navbar
@@ -305,21 +333,31 @@ export default function App() {
 
       <FloatingActions />
 
-      <RecommenderModal
-        isOpen={recommenderOpen}
-        onClose={() => setRecommenderOpen(false)}
-        onReserveWithSuggestion={({ guests, notes }) =>
-          openReservationDrawer({ guests, notes })
-        }
-      />
+      {recommenderOpen ? (
+        <Suspense fallback={null}>
+          <RecommenderModal
+            isOpen={recommenderOpen}
+            onClose={() => setRecommenderOpen(false)}
+            onReserveWithSuggestion={({ guests, notes }) =>
+              openReservationDrawer({ guests, notes })
+            }
+          />
+        </Suspense>
+      ) : null}
 
-      <CartDrawer
-        isOpen={drawerOpen}
-        prefill={reservationPrefill}
-        onClose={() => setDrawerOpen(false)}
-      />
+      {drawerOpen ? (
+        <Suspense fallback={null}>
+          <CartDrawer
+            isOpen={drawerOpen}
+            prefill={reservationPrefill}
+            onClose={() => setDrawerOpen(false)}
+          />
+        </Suspense>
+      ) : null}
 
-      <PrintableMenu />
+      <Suspense fallback={null}>
+        <PrintableMenu />
+      </Suspense>
     </div>
   );
 }

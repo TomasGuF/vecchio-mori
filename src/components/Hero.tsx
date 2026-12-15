@@ -10,11 +10,15 @@ interface HeroProps {
 }
 
 const HERO_VIDEOS = ['/videos/hero-pasta.mp4', '/videos/hero-pizza.mp4'] as const;
+const HERO_POSTER = '/images/posters/hero-pasta-poster.jpg';
 const SCENE_DURATION_MS = 9000;
 
 export function Hero({ onOpenReservation, onOpenCarta }: HeroProps) {
   const [activeVideo, setActiveVideo] = useState(0);
+  const [loadSecondVideo, setLoadSecondVideo] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
   useEffect(() => {
@@ -25,23 +29,49 @@ export function Hero({ onOpenReservation, onOpenCarta }: HeroProps) {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Automatic, silent cross-fade between handmade fresh pasta and stone-oven artisan pizza
+  // Pause hero videos when scrolled completely out of view (saves GPU & bandwidth)
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(Boolean(entry?.isIntersecting)),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Defer second hero video fetch so initial bandwidth goes 100% to hero-pasta + LCP
   useEffect(() => {
     if (reducedMotion) return;
+    const timer = window.setTimeout(() => setLoadSecondVideo(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, [reducedMotion]);
+
+  // Automatic, silent cross-fade between handmade fresh pasta and stone-oven artisan pizza
+  useEffect(() => {
+    if (reducedMotion || !isVisible) return;
     const timer = window.setInterval(() => {
       setActiveVideo((curr) => (curr + 1) % HERO_VIDEOS.length);
     }, SCENE_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [reducedMotion]);
+  }, [reducedMotion, isVisible]);
 
   useEffect(() => {
     if (reducedMotion) return;
-    const vid = videoRefs.current[activeVideo];
-    if (vid) void vid.play().catch(() => {});
-  }, [activeVideo, reducedMotion]);
+    videoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      if (isVisible && idx === activeVideo) {
+        void vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, [activeVideo, reducedMotion, isVisible, loadSecondVideo]);
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       className="relative flex min-h-[96svh] flex-col items-center justify-center overflow-hidden bg-[#F6F0E4] pt-24 pb-28 text-[#FAF6EE] sm:pt-28 sm:pb-32 no-print"
     >
@@ -57,31 +87,35 @@ export function Hero({ onOpenReservation, onOpenCarta }: HeroProps) {
           }}
         >
           <img
-            src="/images/real/casona-salon-adobe.jpg"
+            src={HERO_POSTER}
             alt=""
             fetchPriority="high"
+            decoding="sync"
             className="h-full w-full object-cover object-center"
           />
 
           {!reducedMotion
-            ? HERO_VIDEOS.map((src, idx) => (
-                <video
-                  key={src}
-                  ref={(el) => {
-                    videoRefs.current[idx] = el;
-                  }}
-                  src={src}
-                  poster="/images/real/casona-salon-adobe.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload={idx === 0 ? 'auto' : 'metadata'}
-                  className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[2000ms] ease-in-out ${
-                    activeVideo === idx ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              ))
+            ? HERO_VIDEOS.map((src, idx) => {
+                if (idx === 1 && !loadSecondVideo) return null;
+                return (
+                  <video
+                    key={src}
+                    ref={(el) => {
+                      videoRefs.current[idx] = el;
+                    }}
+                    src={src}
+                    poster={idx === 0 ? HERO_POSTER : undefined}
+                    autoPlay={idx === 0}
+                    muted
+                    loop
+                    playsInline
+                    preload={idx === 0 ? 'auto' : 'metadata'}
+                    className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[2000ms] ease-in-out ${
+                      activeVideo === idx ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                );
+              })
             : null}
         </div>
 

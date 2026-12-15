@@ -43,6 +43,7 @@ export type DishOrbitCarouselProps = {
   height?: string
   loop?: boolean
   videoBackdrop?: string
+  videoPoster?: string
   primaryActionLabel?: string
   secondaryActionLabel?: string
   onPlay?: (dish: Dish, index: number) => void
@@ -264,6 +265,7 @@ export function DishOrbitCarousel({
   height = "100svh",
   loop = false,
   videoBackdrop,
+  videoPoster,
   primaryActionLabel = "Ver en la carta",
   secondaryActionLabel = "Reservar mesa",
   onPlay,
@@ -277,6 +279,8 @@ export function DishOrbitCarousel({
   const [liked, setLiked] = useState({} as Record<number, boolean>)
   const [disliked, setDisliked] = useState({} as Record<number, boolean>)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
+  const [videoInView, setVideoInView] = useState(false)
 
   const trackRef = useRef(null as HTMLDivElement | null)
   const rootRef = useRef(null as HTMLDivElement | null)
@@ -322,15 +326,44 @@ export function DishOrbitCarousel({
     return () => mq.removeEventListener("change", on)
   }, [])
 
+  // Defer loading the below-the-fold coastal video until the user approaches Destacados,
+  // and pause automatically when scrolled past so it uses zero bandwidth/GPU on initial load
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el || !videoBackdrop || typeof IntersectionObserver === "undefined") return
+
+    const loadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoadVideo(true)
+          loadObserver.disconnect()
+        }
+      },
+      { rootMargin: "750px 0px" }
+    )
+    loadObserver.observe(el)
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => setVideoInView(Boolean(entry?.isIntersecting)),
+      { rootMargin: "120px 0px" }
+    )
+    playObserver.observe(el)
+
+    return () => {
+      loadObserver.disconnect()
+      playObserver.disconnect()
+    }
+  }, [videoBackdrop])
+
   useEffect(() => {
     const vid = coastVideoRef.current
     if (!vid) return
-    if (reducedMotion) {
+    if (reducedMotion || !videoInView) {
       vid.pause()
-    } else {
+    } else if (shouldLoadVideo) {
       void vid.play().catch(() => {})
     }
-  }, [reducedMotion])
+  }, [reducedMotion, videoInView, shouldLoadVideo])
 
   useLayoutEffect(() => {
     const from = shown.current
@@ -545,16 +578,28 @@ export function DishOrbitCarousel({
         {/* Full-bleed HD Italian coastline video (Positano) bathed in luminous Mediterranean sunlit mist */}
         {videoBackdrop ? (
           <div className="dsh-coast-wrap" aria-hidden="true">
-            <video
-              ref={coastVideoRef}
-              className="dsh-coast-video"
-              src={videoBackdrop}
-              autoPlay={!reducedMotion}
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
+            {videoPoster ? (
+              <img
+                src={videoPoster}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="dsh-coast-video"
+              />
+            ) : null}
+            {shouldLoadVideo ? (
+              <video
+                ref={coastVideoRef}
+                className="dsh-coast-video"
+                src={videoBackdrop}
+                poster={videoPoster}
+                autoPlay={!reducedMotion}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : null}
             <div className="dsh-coast-wash" />
           </div>
         ) : null}
@@ -609,6 +654,8 @@ export function DishOrbitCarousel({
                   alt={d.alt ?? d.title + " " + d.subtitle}
                   width={326}
                   height={326}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
                   draggable={false}
                 />
               </div>

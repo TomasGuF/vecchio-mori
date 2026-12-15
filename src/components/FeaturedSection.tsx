@@ -21,6 +21,7 @@ export function FeaturedSection({
         height="100svh"
         loop={false}
         videoBackdrop="/videos/italian-coast.mp4"
+        videoPoster="/images/posters/italian-coast-poster.jpg"
         primaryActionLabel="Ver en la carta"
         secondaryActionLabel="Reservar mesa"
         onPlay={(_dish, idx) => {

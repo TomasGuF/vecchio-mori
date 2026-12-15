@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   CalendarCheck,
   Car,
+  Clock,
   PawPrint,
   Phone,
   Sun,
@@ -86,20 +87,14 @@ export function HoursLocationSection({
             </h2>
           </div>
 
-          <div className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[#FBF8F2] px-4 py-2 text-xs font-medium text-[#231E18] shadow-[0_10px_28px_-14px_rgba(48,34,18,0.16)]">
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              {storeStatus.isOpen ? (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#186B3E] opacity-55" />
-              ) : null}
-              <span
-                className={cn(
-                  'relative inline-flex h-2 w-2 rounded-full',
-                  storeStatus.isOpen ? 'bg-[#186B3E]' : 'bg-[#B89038]'
-                )}
-              />
-            </span>
+          <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[#574E43]">
+            <Clock
+              className="h-3.5 w-3.5 shrink-0 text-[#8F6E24]"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
             <span>{storeStatus.headline}</span>
-          </div>
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-8">
