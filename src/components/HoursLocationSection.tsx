@@ -83,7 +83,9 @@ export function HoursLocationSection({
             <SectionEyebrow>HORARIOS Y UBICACIÓN</SectionEyebrow>
             <h2 className="mt-3 font-display text-4xl font-light text-[#231E18] sm:text-5xl">
               Te esperamos en{' '}
-              <span className="italic text-[#8F6E24]">Caupolicán 953.</span>
+              <span className="italic text-[#8F6E24]">
+                {SITE_CONFIG.streetOnly}.
+              </span>
             </h2>
           </div>
 
@@ -223,7 +225,7 @@ export function HoursLocationSection({
           {/* Right column: Minimalist editorial map plate — same visual language as the Galería mosaic */}
           <div className="group/map relative z-0 isolate overflow-hidden rounded-3xl bg-[#183526] shadow-[0_28px_64px_-28px_rgba(24,42,30,0.34)] [clip-path:inset(0_round_1.5rem)] lg:col-span-7">
             <iframe
-              title="Ubicación de Vecchio Mori en Caupolicán 953, Limache"
+              title={`Ubicación de ${SITE_CONFIG.brandName} en ${SITE_CONFIG.shortAddress}`}
               src={SITE_CONFIG.googleMapsEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -244,7 +246,7 @@ export function HoursLocationSection({
               href={SITE_CONFIG.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Abrir ubicación de Vecchio Mori en Google Maps"
+              aria-label={`Abrir ubicación de ${SITE_CONFIG.brandName} en Google Maps`}
               className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#102219]/68 text-[#FAF6EE] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-[#C9A84C] hover:text-[#18261E] sm:top-5 sm:right-5"
             >
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.7} />

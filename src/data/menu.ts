@@ -94,7 +94,7 @@ export const MENU_PILLARS: MenuPillarMeta[] = [
   {
     id: 'vinos',
     label: 'Carta de Vinos',
-    subtitle: 'Selección chilena, Valle de Limache y Toscana · Botella y copa',
+    subtitle: 'Selección chilena, Valle de Casablanca y Toscana · Botella y copa',
     categories: ['cabernet', 'carmenere', 'blancos', 'otras-cepas'],
   },
 ];
@@ -122,7 +122,7 @@ export const MENU_CATEGORIES: MenuCategoryMeta[] = [
     id: 'limoncello',
     pillar: 'cocteleria',
     label: 'Limoncello',
-    shortNote: 'Coctelería refrescante con Limoncello Vecchio Mori · 18:00 a 23:00 hrs',
+    shortNote: 'Coctelería refrescante con Limoncello artesanal de la casa · 18:00 a 23:00 hrs',
   },
   {
     id: 'italianos',
@@ -158,7 +158,7 @@ export const MENU_CATEGORIES: MenuCategoryMeta[] = [
     id: 'otras-cepas',
     pillar: 'vinos',
     label: 'Otras Cepas & Italia',
-    shortNote: 'Blends, Pinot Noir, Valle de Limache y Toscana (Italia)',
+    shortNote: 'Blends, Pinot Noir, Valle de Aconcagua y Toscana (Italia)',
   },
 ];
 
@@ -167,10 +167,7 @@ export function getPillarForCategory(category: MenuCategory): MenuPillar {
 }
 
 /**
- * Carta oficial de Vecchio Mori Limache construida a partir de:
- * - Carta verano.pdf (Gastronomía, Pizzas, Coctelería Limoncello, Italianos de Siempre y Cervezas)
- * - CARTA VECCHIO MORI VINO 2026.pdf (Carta completa de vinos por botella y copa)
- * - Clásicos diurnos verificados en Google Maps (Osobuco, Ravioles, Fetuccini, Tiramisú, Volcán de Pistacho)
+ * Carta editorial de Osteria Bellini (Gastronomía, Pizzas, Coctelería y Vinos).
  */
 export const MENU_ITEMS: MenuItem[] = [
   // =========================================================================
@@ -341,7 +338,7 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/menu/pizza-prosciutto.jpg',
     badge: 'ESTRELLA',
     isShareable: true,
-    pairing: 'Jueves en Vecchio · 2×1 en tragos al pedir una pizza',
+    pairing: 'Jueves en Osteria · 2×1 en tragos al pedir una pizza',
   },
   {
     id: 'pizza-gamberetti',
@@ -403,7 +400,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'limoncello',
     price: 9000,
     description:
-      'Limoncello Vecchio Mori, gin, jugo de limón, albahaca y sorbete de limón.',
+      'Limoncello artesanal de la casa, gin, jugo de limón, albahaca y sorbete de limón.',
     image: '/images/menu/cocktail-limon-amalfi.jpg',
     badge: 'NUEVO',
     isVegetarian: true,
@@ -413,7 +410,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Amalfi Dreams',
     category: 'limoncello',
     price: 7000,
-    description: 'Limoncello Vecchio Mori, vodka limón, jugo de limón y menta.',
+    description: 'Limoncello artesanal de la casa, vodka limón, jugo de limón y menta.',
     image: '/images/menu/cocktail-limon-amalfi.jpg',
     isVegetarian: true,
   },
@@ -422,7 +419,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Salve Salvia',
     category: 'limoncello',
     price: 6500,
-    description: 'Limoncello Vecchio Mori, vodka, jugo de limón y syrup de salvia.',
+    description: 'Limoncello artesanal de la casa, vodka, jugo de limón y syrup de salvia.',
     image: '/images/menu/limoncello-spritz.jpg',
     isVegetarian: true,
   },
@@ -431,7 +428,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Maiori Magic',
     category: 'limoncello',
     price: 6000,
-    description: 'Limoncello Vecchio Mori, Campari y tónica.',
+    description: 'Limoncello artesanal de la casa, Campari y tónica.',
     image: '/images/menu/cocktail-amaro-spritz.jpg',
     isVegetarian: true,
   },
@@ -441,7 +438,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'limoncello',
     price: 6000,
     description:
-      'Limoncello Vecchio Mori, jugo de piña, jugo de limón y butterfly tea.',
+      'Limoncello artesanal de la casa, jugo de piña, jugo de limón y butterfly tea.',
     image: '/images/menu/cocktail-limoncello-sky.jpg',
     isVegetarian: true,
   },
@@ -450,8 +447,8 @@ export const MENU_ITEMS: MenuItem[] = [
   // LOS ITALIANOS DE SIEMPRE (PRECIOS OFICIALES PDF)
   // =========================================================================
   {
-    id: 'vecchio-bella',
-    name: 'Vecchio Bella',
+    id: 'bellini-amaro',
+    name: 'Bellini Amaro',
     category: 'italianos',
     price: 7000,
     description: 'Vecchio Amaro del Capo, Grand Marnier, brandy y limón.',
@@ -536,7 +533,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Mandarinello Spritz',
     category: 'italianos',
     price: 4500,
-    description: 'Mandarinello Vecchio Mori, espumante y soda.',
+    description: 'Mandarinello artesanal de la casa, espumante y soda.',
     image: '/images/menu/cocktail-mandarinello.jpg',
     badge: 'CASA',
     isVegetarian: true,
@@ -764,8 +761,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Hacienda Valdeperil HV Blend Biodinámico',
     category: 'otras-cepas',
     price: 28000,
-    origin: 'Limache',
-    description: 'Syrah Malbec biodinámico del Valle de Limache · Botella 750 ml.',
+    origin: 'Aconcagua',
+    description: 'Syrah Malbec biodinámico del Valle de Aconcagua · Botella 750 ml.',
     image: '/images/menu/vino-tinto.jpg',
     badge: 'CASA',
     isVegetarian: true,
@@ -775,8 +772,8 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Hacienda Valdeperil Pet Nat Rosé',
     category: 'otras-cepas',
     price: 16000,
-    origin: 'Limache',
-    description: 'Blend Syrah Malbec Rosé natural del Valle de Limache · 500 ml.',
+    origin: 'Aconcagua',
+    description: 'Blend Syrah Malbec Rosé natural del Valle de Aconcagua · 500 ml.',
     image: '/images/menu/vino-rose.jpg',
     badge: 'CASA',
     isVegetarian: true,
@@ -890,17 +887,17 @@ export const MENU_ITEMS: MenuItem[] = [
 export const GALLERY_SLIDES: GallerySlide[] = [
   {
     id: 'gal-casona',
-    title: 'Salón Histórico de Adobe',
-    subtitle: 'Caupolicán 953 · Limache',
+    title: 'Salón de Piedra & Lino',
+    subtitle: 'Av. Libertad 420 · Viña del Mar',
     category: 'antipasti',
     menuItemId: 'tabla-mediterranea',
     image: '/images/real/casona-salon-adobe.jpg',
     imagePosition: '50% 48%',
     description:
-      'Una casona tradicional con salones de mantelería blanca, muro histórico de adobe, comedor privado, estacionamiento propio y terraza al aire libre.',
+      'Una casona tradicional con salones de mantelería blanca, muros rústicos de piedra y ladrillo, comedor privado, estacionamiento propio y terraza al aire libre.',
     reviewQuote:
       '“El lugar es acogedor, lindo y luminoso. Cuenta con buen estacionamiento y una terraza muy agradable.”',
-    reviewAuthor: 'Camila Araya · Google Maps 5★',
+    reviewAuthor: 'Camila Araya · Reseña 5★',
   },
   {
     id: 'gal-fetuccini',
@@ -927,8 +924,8 @@ export const GALLERY_SLIDES: GallerySlide[] = [
     description:
       'Masa artesanal fermentada en casa con borde aireado, salsa pomodoro italiano, queso mozzarella, parmesano y albahaca fresca.',
     reviewQuote:
-      '“Jueves en Vecchio: 30% OFF en pastas y 2x1 en tragos al comprar una pizza.”',
-    reviewAuthor: '@vecchiomori · Instagram oficial',
+      '“Jueves en Osteria: 30% OFF en pastas y 2x1 en tragos al comprar una pizza.”',
+    reviewAuthor: '@osteriabellini · Instagram oficial',
   },
   {
     id: 'gal-cafeteria',
@@ -967,7 +964,7 @@ export const GALLERY_SLIDES: GallerySlide[] = [
     image: '/images/real/mesa-italiana-real.jpg',
     imagePosition: '50% 42%',
     description:
-      'El corazón de Vecchio Mori: pizzas recién salidas del horno, pastas frescas y copas alrededor de un mantel de lino para disfrutar en familia.',
+      'El corazón de nuestra casa: pizzas recién salidas del horno, pastas frescas y copas alrededor de un mantel de lino para disfrutar en familia.',
     reviewQuote:
       '“¡Muy rico lugar para venir en familia! Exquisitas bruschettas, la mozzarella frita y el osobuco, increíbles.”',
     reviewAuthor: 'Rosario Fuentes · Google Maps 5★',

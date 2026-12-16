@@ -63,7 +63,7 @@ export function EventsSection({ onReserveExperience }: EventsSectionProps) {
             autoplayIntervalMs={6500}
             showCounter={false}
             hideMobileArrows={true}
-            ariaLabel="Experiencias en Vecchio Mori Limache"
+            ariaLabel={`Experiencias en ${SITE_CONFIG.brandName}`}
             prevLabel="Experiencia anterior"
             nextLabel="Siguiente experiencia"
             colors={{

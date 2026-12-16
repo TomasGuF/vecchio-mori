@@ -79,7 +79,7 @@ export function generateRecommendation(
       },
       {
         signature: 'terraza-jueves',
-        headline: 'Clásico de Jueves en Vecchio',
+        headline: 'Clásico de Jueves en Osteria',
         note: 'Carpaccio de salmón, Pizza Sofia de pistacho y Sorrento refrescante.',
         entries: [
           { role: 'Antipasto', quantity: qtyShare, item: byId('carpaccio-salmon') },
@@ -94,7 +94,7 @@ export function generateRecommendation(
       {
         signature: 'pasta-famiglia',
         headline: 'Recorrido de Pastas Artesanales',
-        note: 'Lo más aclamado por los amantes de la pasta fresca hecha a mano en Limache.',
+        note: 'Lo más aclamado por los amantes de la pasta fresca hecha a mano.',
         entries: [
           { role: 'Entrada', quantity: qtyShare, item: byId('vitello-tonato') },
           { role: 'Pasta insignia', quantity: Math.max(1, Math.ceil(qtyMain / 2)), item: byId('ravioles-artesanales') },
@@ -117,9 +117,9 @@ export function generateRecommendation(
   } else {
     presets.push(
       {
-        signature: 'degustacion-mori',
-        headline: 'La Experiencia Vecchio Mori',
-        note: 'Los favoritos mejor evaluados por nuestros clientes en Limache.',
+        signature: 'degustacion-casa',
+        headline: 'La Experiencia de la Casa',
+        note: 'Los favoritos mejor evaluados por quienes nos visitan.',
         entries: [
           { role: 'Antipasto', quantity: qtyShare, item: byId('tabla-mediterranea') },
           { role: 'Fondo estrella', quantity: Math.max(1, Math.ceil(qtyMain / 2)), item: byId('osobuco-tradizionale') },
@@ -130,11 +130,11 @@ export function generateRecommendation(
       {
         signature: 'cena-casona',
         headline: 'Noche Italiana en la Casona',
-        note: 'Tártaro de res, Pizza Capo napolitana, vino del Valle de Limache y Spritz.',
+        note: 'Tártaro de res, Pizza Capo napolitana, vino del Valle de Aconcagua y Spritz.',
         entries: [
           { role: 'Entrada', quantity: qtyShare, item: byId('tartaro-res') },
           { role: 'Para compartir', quantity: qtyShare, item: byId('pizza-capo') },
-          { role: 'Vino de Limache', quantity: 1, item: byId('vino-valdeperil-blend') },
+          { role: 'Vino regional', quantity: 1, item: byId('vino-valdeperil-blend') },
           { role: 'Coctelería', quantity: qtyMain, item: byId('limoncello-spritz') },
         ],
       }

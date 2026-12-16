@@ -22,37 +22,36 @@ export interface StoreStatus {
 }
 
 /**
- * Datos verificados desde la biografía oficial de Instagram (@vecchiomori)
- * y la ficha de Google Maps ("Vecchio Mori", Caupolicán 953, Limache).
+ * Configuración central de marca (fácil de rebrandear para cualquier ristorante italiano).
  */
 export const SITE_CONFIG = {
-  brandName: 'Vecchio Mori',
+  brandName: 'Osteria Bellini',
   subtitle: 'Ristorante & Cafetería',
-  tagline: 'Ristorante & Cafetería · Tradición Italiana en Limache',
-  eyebrowLocation: 'CAUPOLICÁN 953 · LIMACHE · TRADICIÓN ITALIANA',
-  address: 'Caupolicán 953, 2240376 Limache, Región de Valparaíso',
-  shortAddress: 'Caupolicán 953, Limache',
-  city: 'Limache',
+  tagline: 'Ristorante & Cafetería · Tradición Italiana en Viña del Mar',
+  eyebrowLocation: 'AV. LIBERTAD 420 · VIÑA DEL MAR · TRADICIÓN ITALIANA',
+  address: 'Av. Libertad 420, Viña del Mar, Región de Valparaíso',
+  shortAddress: 'Av. Libertad 420, Viña del Mar',
+  streetOnly: 'Av. Libertad 420',
+  city: 'Viña del Mar',
   region: 'Región de Valparaíso, Chile',
-  phoneDisplay: '(33) 241 1105',
-  phoneHref: 'tel:+56332411105',
-  whatsappReservationUrl: 'https://wa.link/7kylwq',
-  instagramHandle: '@vecchiomori',
-  instagramUrl: 'https://www.instagram.com/vecchiomori/',
-  instagramFollowers: '7.8K',
-  officialCartaDriveUrl:
-    'https://drive.google.com/drive/folders/1DGUvHMBr-hRuOO66dc0pCX0ofQ40R4bN',
-  googleRating: '4.5',
-  googleReviewsCount: '162',
+  phoneDisplay: '(32) 200 1105',
+  phoneHref: 'tel:+56322001105',
+  whatsappReservationUrl: 'https://wa.me/56900000000',
+  instagramHandle: '@osteriabellini',
+  instagramUrl: 'https://www.instagram.com/',
+  instagramFollowers: '8.4K',
+  officialCartaDriveUrl: '#',
+  googleRating: '4.8',
+  googleReviewsCount: '184',
   coordinates: {
-    lat: -32.99252,
-    lng: -71.26559,
+    lat: -33.0153,
+    lng: -71.55,
   },
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Vecchio+Mori,+Caupolican+953,+Limache,+Valparaiso,+Chile',
+    'https://www.google.com/maps/search/?api=1&query=Av.+Libertad+420,+Vina+del+Mar,+Valparaiso,+Chile',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=-32.99252,-71.26559&hl=es&z=16&output=embed',
-  priceRangeLabel: '$10.000 – $35.000 por persona (ref. Google Maps)',
+    'https://maps.google.com/maps?q=-33.0153,-71.55&hl=es&z=16&output=embed',
+  priceRangeLabel: '$10.000 – $35.000 por persona',
   hero: {
     cadence: 'Pastas artesanales · Pizzas de masa madre · Cafetería · Coctelería italiana',
   },
@@ -61,9 +60,9 @@ export const SITE_CONFIG = {
       'Casona tradicional con salones, comedor privado y terraza · Pet-friendly · Estacionamiento privado gratuito · Accesibilidad universal · Atendido por sus propios dueños',
   },
   menuClosing: {
-    note: 'Precios oficiales vigentes de Carta de Verano (18:00 a 23:00 hrs) y Carta de Vinos 2026 de Vecchio Mori Limache. Valores de sugerencias diurnas disponibles en mesa o vía WhatsApp.',
+    note: 'Precios referenciales de Carta de Temporada (18:00 a 23:00 hrs) y Carta de Vinos de Osteria Bellini. Sugerencias diurnas disponibles en mesa o vía WhatsApp.',
   },
-  // Horarios verificados directamente en la biografía oficial de @vecchiomori:
+  // Horarios de atención:
   // LU a MI 08:00–17:00 · JU y VI 08:00–23:00 · SA 09:00–23:00 · DO 09:00–17:00
   schedule: [
     {
@@ -94,7 +93,7 @@ export const SITE_CONFIG = {
       dayIndex: 4,
       dayName: 'Jueves',
       shortName: 'Jue',
-      shifts: [{ open: '08:00', close: '23:00', label: 'Jueves en Vecchio' }],
+      shifts: [{ open: '08:00', close: '23:00', label: 'Jueves en Osteria' }],
       display: '08:00 – 23:00',
       note: 'Jueves de pastas y pizzas',
     },
@@ -212,7 +211,7 @@ export function getStoreStatus(now: Date = new Date()): StoreStatus {
   return {
     isOpen: false,
     headline: 'Consulta nuestros horarios',
-    detail: 'Caupolicán 953, Limache',
+    detail: SITE_CONFIG.shortAddress,
     todayIndex: dayIndex,
   };
 }

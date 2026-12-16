@@ -108,7 +108,7 @@ export function CartaPage({
             <span className="truncate whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.22em] text-[#E5CE8E] sm:text-xs">
               {activePillar && activePillarLabel
                 ? `${PILLAR_NUMERALS[activePillar]} · ${activePillarLabel}`
-                : 'VECCHIO MORI'}
+                : SITE_CONFIG.brandName.toUpperCase()}
             </span>
           </div>
 
@@ -174,7 +174,7 @@ export function CartaPage({
 
           <nav
             className="mt-6 flex flex-wrap items-center justify-center gap-2.5"
-            aria-label="Canales oficiales de Vecchio Mori"
+            aria-label={`Canales oficiales de ${SITE_CONFIG.brandName}`}
           >
             <ButtonLink
               href={SITE_CONFIG.instagramUrl}

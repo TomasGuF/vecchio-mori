@@ -9,7 +9,7 @@ export interface FeaturedDishItem extends Dish {
 }
 
 /**
- * Platos destacados de Vecchio Mori (Limache) para el Dish Orbit Carousel.
+ * Platos destacados de Osteria Bellini para el Dish Orbit Carousel.
  * Reseñas, autores y valoraciones 100% reales extraídas de Google Maps,
  * depuradas bajo heurísticas de Nielsen (sin textos ni etiquetas redundantes).
  */
@@ -22,7 +22,7 @@ export const FEATURED_DISHES: FeaturedDishItem[] = [
     title: 'Osobuco',
     subtitle: 'Tradizionale',
     image: '/images/plates/plate-osobuco.webp',
-    alt: 'Osobuco a la italiana braseado lento con risotto al azafrán y gremolata de limón de Limache',
+    alt: 'Osobuco a la italiana braseado lento con risotto al azafrán y gremolata cítrica',
     rating: 5.0,
     chef: 'Carolina Sepúlveda',
     kitchen: 'Google Maps',
@@ -33,7 +33,7 @@ export const FEATURED_DISHES: FeaturedDishItem[] = [
       'Osobuco braseado lento',
       'Salsa de vino tinto',
       'Risotto al azafrán',
-      'Gremolata de Limache',
+      'Gremolata cítrica fresca',
     ],
     pairing: 'Maridaje: Carmenere reserva',
     accent: '#B45638',

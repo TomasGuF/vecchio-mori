@@ -120,7 +120,7 @@ export function CartDrawer({ isOpen, prefill, onClose }: CartDrawerProps) {
       className="fixed inset-0 z-50 flex justify-end bg-[#231A11]/55 backdrop-blur-xs no-print"
       role="dialog"
       aria-modal="true"
-      aria-label="Reservar mesa en Vecchio Mori"
+      aria-label={`Reservar mesa en ${SITE_CONFIG.brandName}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -162,7 +162,7 @@ export function CartDrawer({ isOpen, prefill, onClose }: CartDrawerProps) {
             <div className="rounded-2xl bg-[#EFE7D8] p-4">
               <p className="text-xs leading-relaxed text-[#574E43]">
                 Completa los datos de tu visita. Copiamos tu mensaje listo y abrimos el WhatsApp
-                oficial de reservas de <span className="font-semibold text-[#231E18]">Vecchio Mori</span>.
+                oficial de reservas de <span className="font-semibold text-[#231E18]">{SITE_CONFIG.brandName}</span>.
               </p>
             </div>
 

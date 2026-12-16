@@ -1,6 +1,8 @@
 import { CalendarCheck, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import { Button } from '@/components/ui/button';
+import { SITE_CONFIG } from '@/data/config';
 import { cn } from '@/lib/utils';
 import { isModifiedClick } from '@/utils/navigation';
 
@@ -49,11 +51,11 @@ export function Navbar({
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
-        {/* Desktop navigation — reveals espresso-ink Vecchio Mori logo only once scrolled past Hero */}
+        {/* Desktop navigation — reveals brand crest only once scrolled past Hero */}
         <div className="hidden items-center gap-8 lg:flex">
           <a
             href="#inicio"
-            aria-label="Vecchio Mori — Volver al inicio"
+            aria-label={`${SITE_CONFIG.brandName} — Volver al inicio`}
             className={cn(
               'transition-all duration-300',
               overHero
@@ -61,11 +63,7 @@ export function Navbar({
                 : 'w-auto opacity-100'
             )}
           >
-            <img
-              src="/images/logo-vecchio-mori-dark.png"
-              alt="Vecchio Mori"
-              className="h-6 w-auto"
-            />
+            <BrandLogo variant="dark" size="nav" />
           </a>
 
           <nav className="flex items-center gap-6 xl:gap-7" aria-label="Navegación principal">
@@ -129,17 +127,9 @@ export function Navbar({
           <a
             href="#inicio"
             className="inline-flex items-center"
-            aria-label="Vecchio Mori — Ir al inicio"
+            aria-label={`${SITE_CONFIG.brandName} — Ir al inicio`}
           >
-            <img
-              src={
-                isLightBar
-                  ? '/images/logo-vecchio-mori-dark.png'
-                  : '/images/logo-vecchio-mori.png'
-              }
-              alt="Vecchio Mori Ristorante"
-              className="h-6 w-auto"
-            />
+            <BrandLogo variant={isLightBar ? 'dark' : 'light'} size="nav" />
           </a>
 
           <div className="flex items-center gap-2">

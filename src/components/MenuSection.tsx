@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import { Button } from '@/components/ui/button';
 import { SITE_CONFIG, type StoreStatus } from '@/data/config';
 import {
@@ -182,13 +183,11 @@ export function MenuSection({
           />
 
           <div className="relative z-10 flex flex-col items-center text-center">
-            <img
-              src="/images/logo-vecchio-mori.png"
-              alt="Vecchio Mori — Ristorante & Cafetería"
-              className="h-18 w-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:h-21"
-            />
+            <BrandLogo variant="light" size="cover" />
 
-            <h1 className="sr-only">Carta Digital — Vecchio Mori Limache</h1>
+            <h1 className="sr-only">
+              Carta Digital — {SITE_CONFIG.brandName}
+            </h1>
 
             <span
               className="mt-5 block h-px w-12 bg-[#C9A84C]/42"
@@ -199,7 +198,7 @@ export function MenuSection({
               La nostra carta italiana
             </p>
             <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.26em] text-[#B8A592]">
-              Caupolicán 953 · Limache
+              {SITE_CONFIG.streetOnly} · {SITE_CONFIG.city}
             </p>
           </div>
 

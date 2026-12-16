@@ -1,6 +1,7 @@
 import { ArrowLeft, CalendarCheck, RefreshCw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { SITE_CONFIG } from '@/data/config';
 import {
   generateRecommendation,
   type MomentOption,
@@ -125,7 +126,7 @@ export function RecommenderModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#231A11]/55 p-4 backdrop-blur-xs no-print"
       role="dialog"
       aria-modal="true"
-      aria-label="Te armamos la mesa en Vecchio Mori"
+      aria-label={`Te armamos la mesa en ${SITE_CONFIG.brandName}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
@@ -227,7 +228,7 @@ export function RecommenderModal({
                 ¿Alguna preferencia?
               </h3>
               <p className="mt-1 text-sm text-[#6C6255]">
-                Elegimos los platos mejor evaluados de Vecchio Mori para tu mesa.
+                Elegimos los platos mejor evaluados de {SITE_CONFIG.brandName} para tu mesa.
               </p>
               <div className="mt-6 space-y-2.5">
                 {PREFERENCE_OPTIONS.map((opt) => (

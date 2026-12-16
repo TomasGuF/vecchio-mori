@@ -6,7 +6,9 @@ export function PrintableMenu() {
     <div className="hidden print-only p-8 text-[#151A17]">
       <div className="flex items-center justify-between pb-6">
         <div>
-          <p className="font-display text-2xl font-semibold tracking-tight">VECCHIO MORI</p>
+          <p className="font-display text-2xl font-semibold tracking-tight uppercase">
+            {SITE_CONFIG.brandName}
+          </p>
           <p className="text-xs uppercase tracking-[0.2em] text-[#5C635D]">
             {SITE_CONFIG.tagline}
           </p>

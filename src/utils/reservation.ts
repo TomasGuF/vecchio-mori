@@ -13,7 +13,7 @@ export interface ReservationForm {
 
 export function buildReservationMessage(form: ReservationForm): string {
   const lines: string[] = [];
-  lines.push(`Hola *${SITE_CONFIG.brandName} Limache*, me gustaría reservar una mesa:`);
+  lines.push(`Hola *${SITE_CONFIG.brandName}*, me gustaría reservar una mesa:`);
   lines.push('');
   lines.push(`• Nombre: ${form.customerName.trim()}`);
   lines.push(`• Personas: ${form.guests}`);

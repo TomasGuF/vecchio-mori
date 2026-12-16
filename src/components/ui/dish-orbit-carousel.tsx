@@ -569,7 +569,7 @@ export function DishOrbitCarousel({
         style={{ height }}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Platos destacados de Vecchio Mori"
+        aria-label="Platos destacados de la casa"
         tabIndex={0}
         onKeyDown={onKeyDown}
       >

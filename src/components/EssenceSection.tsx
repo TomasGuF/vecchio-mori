@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { SectionEyebrow } from '@/components/ui/badge';
+import { SITE_CONFIG } from '@/data/config';
 
 export function EssenceSection() {
   return (
@@ -11,7 +12,7 @@ export function EssenceSection() {
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 text-center sm:px-8">
         <SectionEyebrow>LOS DESTACADOS</SectionEyebrow>
 
-        {/* Minimalist Milan-editorial typography with real Vecchio Mori casona photo vignettes woven inline */}
+        {/* Minimalist Milan-editorial typography with authentic Italian kitchen vignettes woven inline */}
         <h2 className="mt-6 flex flex-col items-center gap-y-2.5 font-display text-[34px] font-light leading-[1.18] tracking-[-0.01em] text-[#231E18] sm:gap-y-3.5 sm:text-5xl lg:gap-y-4 lg:text-[66px]">
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
             <span>Seis recetas</span>
@@ -40,7 +41,7 @@ export function EssenceSection() {
         </h2>
 
         <p className="mt-6 max-w-md text-xs tracking-[0.04em] text-[#6C6255] sm:text-[13px]">
-          Elegidos con 5 estrellas por quienes nos visitan en Limache
+          Elegidos con 5 estrellas por quienes nos visitan en {SITE_CONFIG.city}
         </p>
 
         {/* Quiet golden thread leading the eye straight into the celeste Destacados showcase */}

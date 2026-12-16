@@ -15,12 +15,12 @@ export interface RestaurantExperience {
 }
 
 /**
- * Experiencias, ciclos y novedades verificadas directamente en @vecchiomori (Instagram).
+ * Experiencias, ciclos y veladas de Osteria Bellini.
  */
 export const EXPERIENCES: RestaurantExperience[] = [
   {
-    id: 'jueves-vecchio',
-    dayLabel: 'Jueves en Vecchio',
+    id: 'jueves-osteria',
+    dayLabel: 'Jueves en Osteria',
     dateBadge: 'JUEVES',
     time: 'Desde 19:00 hrs',
     title: 'Jueves con Sabor a Italia',

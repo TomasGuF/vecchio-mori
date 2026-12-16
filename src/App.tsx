@@ -95,8 +95,8 @@ export default function App() {
   useEffect(() => {
     document.title =
       route === 'carta'
-        ? 'Carta Digital — Vecchio Mori Limache'
-        : 'Vecchio Mori — Ristorante & Cafetería | Limache';
+        ? 'Carta Digital — Osteria Bellini'
+        : 'Osteria Bellini — Ristorante & Cafetería | Viña del Mar';
   }, [route]);
 
   useEffect(() => {

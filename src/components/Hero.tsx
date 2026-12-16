@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, CalendarCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { BrandLogo } from '@/components/ui/brand-logo';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { SITE_CONFIG } from '@/data/config';
 import { isModifiedClick } from '@/utils/navigation';
@@ -148,17 +149,11 @@ export function Hero({ onOpenReservation, onOpenCarta }: HeroProps) {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 text-center sm:px-8">
         <h1
           className="flex w-full flex-col items-center"
-          aria-label="Vecchio Mori — Ristorante & Cafetería · Limache"
+          aria-label={`${SITE_CONFIG.brandName} — ${SITE_CONFIG.subtitle} · ${SITE_CONFIG.city}`}
         >
-          <img
-            src="/images/logo-vecchio-mori.png"
-            alt="Vecchio Mori Ristorante"
-            fetchPriority="high"
-            decoding="sync"
-            className="h-auto w-full max-w-[310px] select-none drop-shadow-[0_10px_28px_rgba(32,22,12,0.55)] sm:max-w-[430px] lg:max-w-[500px]"
-          />
+          <BrandLogo variant="light" size="hero" />
           <span className="sr-only">
-            Vecchio Mori — Ristorante &amp; Cafetería · Limache
+            {SITE_CONFIG.brandName} — {SITE_CONFIG.subtitle} · {SITE_CONFIG.city}
           </span>
         </h1>
 

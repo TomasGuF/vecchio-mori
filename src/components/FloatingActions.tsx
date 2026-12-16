@@ -11,8 +11,8 @@ export function FloatingActions() {
         rel="noreferrer"
         variant="primary"
         size="icon-lg"
-        aria-label="Reservar por WhatsApp en Vecchio Mori"
-        title="Reservas WhatsApp · Vecchio Mori"
+        aria-label={`Reservar por WhatsApp en ${SITE_CONFIG.brandName}`}
+        title={`Reservas WhatsApp · ${SITE_CONFIG.brandName}`}
         className="shadow-[0_14px_30px_-10px_rgba(24,53,38,0.45)]"
       >
         <WhatsAppIcon className="h-5 w-5" />

@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/ui/brand-logo';
 import { GoogleMapsIcon, InstagramIcon, WhatsAppIcon } from '@/components/ui/brand-icons';
 import { ButtonLink } from '@/components/ui/button';
 import { SITE_CONFIG } from '@/data/config';
@@ -8,11 +9,7 @@ export function Footer() {
   return (
     <footer className="bg-linear-to-b from-[#1A3929] to-[#142D20] py-16 text-[#FAF6EE] lg:py-20 no-print">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-8">
-        <img
-          src="/images/logo-vecchio-mori.png"
-          alt="Vecchio Mori — Ristorante & Cafetería"
-          className="h-18 w-auto sm:h-22"
-        />
+        <BrandLogo variant="light" size="footer" />
 
         <p className="mt-5 text-xs uppercase tracking-[0.22em] text-[#D8D1C2]">
           {SITE_CONFIG.subtitle} · {SITE_CONFIG.shortAddress}
@@ -20,7 +17,7 @@ export function Footer() {
 
         <nav
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
-          aria-label="Canales oficiales de Vecchio Mori"
+          aria-label={`Canales oficiales de ${SITE_CONFIG.brandName}`}
         >
           <ButtonLink
             href={SITE_CONFIG.instagramUrl}
